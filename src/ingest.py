@@ -164,17 +164,29 @@ def download_youtube(url: str, dest_dir: Path) -> Path:
     }
 
     logger.info("Downloading video from URL via yt-dlp: %s", url)
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        info = ydl.extract_info(url, download=True)
-        downloaded = Path(ydl.prepare_filename(info))
-        if downloaded.suffix.lower() != ".mp4":
-            mp4_candidate = downloaded.with_suffix(".mp4")
-            if mp4_candidate.exists():
-                downloaded = mp4_candidate
-        if not downloaded.exists():
-            raise FileNotFoundError(f"yt-dlp finished but output file was not found: {downloaded}")
-        logger.info("Downloaded video to %s", downloaded)
-        return downloaded
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(url, download=True)
+            downloaded = Path(ydl.prepare_filename(info))
+            if downloaded.suffix.lower() != ".mp4":
+                mp4_candidate = downloaded.with_suffix(".mp4")
+                if mp4_candidate.exists():
+                    downloaded = mp4_candidate
+            if not downloaded.exists():
+                raise FileNotFoundError(
+                    f"yt-dlp finished but output file was not found: {downloaded}"
+                )
+            logger.info("Downloaded video to %s", downloaded)
+            return downloaded
+    except Exception as exc:
+        msg = str(exc).lower()
+        if "confirm you" in msg or "not a bot" in msg or "sign in" in msg or "cookies" in msg:
+            raise RuntimeError(
+                "YouTube blocked automated download from this server/IP (sign-in/bot check required).\n"
+                "Fix: Upload the video as a local .mp4 file instead (in Colab, check UPLOAD_MP4 in Cell 4 "
+                "or upload via the Files panel) and pass the local .mp4 path as --input."
+            ) from exc
+        raise
 
 
 def ingest_video(source: str, work_dir: Path) -> VideoMetadata:
