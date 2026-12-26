@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.local
+
+# Pipeline outputs & temp media
+outputs/
+*.mp4
+*.mkv
+*.webm
+*.m4a
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

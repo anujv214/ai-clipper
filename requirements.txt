@@ -1,0 +1,20 @@
+# Core dependencies
+pydantic>=2.7.0,<3.0.0
+numpy>=1.26.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+requests>=2.31.0,<3.0.0
+
+# Video ingestion
+yt-dlp>=2024.8.6
+
+# Cloud AI APIs (no local GPU required)
+google-genai>=1.0.0
+groq>=0.11.0
+
+# Computer Vision / 9:16 Reframing
+opencv-python-headless>=4.10.0.84
+# Optional: MediaPipe for stronger face detection (install manually if supported on your Python version)
+# mediapipe>=0.10.14
+
+# Testing
+pytest>=8.0.0
